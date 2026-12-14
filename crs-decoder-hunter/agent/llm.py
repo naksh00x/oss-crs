@@ -23,7 +23,7 @@ class Reply:
 
 
 class Client:
-    def __init__(self, base_url: str, api_key: str, model: str, timeout: float = 180, retries: int = 3):
+    def __init__(self, base_url: str, api_key: str, model: str, timeout: float = 600, retries: int = 3):
         self.url = base_url.rstrip("/") + "/chat/completions"
         self.api_key = api_key
         self.model = model
@@ -41,7 +41,7 @@ class Client:
             key = Path(key_file).read_text().strip()
         return cls(base_url, key, model)
 
-    def complete(self, messages: list[dict], temperature: float = 0.8, max_tokens: int = 4096) -> Reply:
+    def complete(self, messages: list[dict], temperature: float = 0.4, max_tokens: int = 4096) -> Reply:
         body = json.dumps(
             {"model": self.model, "messages": messages, "temperature": temperature, "max_tokens": max_tokens}
         ).encode()
