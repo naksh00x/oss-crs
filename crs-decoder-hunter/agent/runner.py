@@ -5,6 +5,13 @@ import sys
 import traceback
 
 
+def exception_name(exc: Exception) -> str:
+    kind = type(exc)
+    if kind.__module__ in ("builtins", "__main__"):
+        return kind.__qualname__
+    return f"{kind.__module__}.{kind.__qualname__}"
+
+
 def main() -> int:
     source, seed, count, max_size, output = sys.argv[1:6]
     seed, count, max_size = int(seed), int(count), int(max_size)
@@ -27,7 +34,7 @@ def main() -> int:
             try:
                 blob = module.generate(rng)
             except Exception as exc:
-                key = f"{type(exc).__name__}: {exc}"[:200]
+                key = f"{exception_name(exc)}: {exc}"[:200]
                 errors[key] = errors.get(key, 0) + 1
                 continue
             if not isinstance(blob, (bytes, bytearray)):
