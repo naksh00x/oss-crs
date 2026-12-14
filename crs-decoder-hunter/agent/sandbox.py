@@ -93,6 +93,28 @@ def check_source(source: str) -> None:
         raise Rejected("source must define a top-level generate(rng) function")
 
 
+def add_missing_imports(source: str) -> tuple[str, list[str]]:
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return source, []
+    bound: set[str] = set()
+    used: set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            bound.update((alias.asname or alias.name).split(".")[0] for alias in node.names)
+        elif isinstance(node, (ast.FunctionDef, ast.ClassDef)):
+            bound.add(node.name)
+        elif isinstance(node, ast.arg):
+            bound.add(node.arg)
+        elif isinstance(node, ast.Name):
+            (used if isinstance(node.ctx, ast.Load) else bound).add(node.id)
+    missing = sorted((used - bound) & ALLOWED_IMPORTS)
+    if not missing:
+        return source, []
+    return "".join(f"import {name}\n" for name in missing) + source, missing
+
+
 def _limit(limits: Limits):
     wanted = (
         (resource.RLIMIT_CPU, limits.cpu_seconds),

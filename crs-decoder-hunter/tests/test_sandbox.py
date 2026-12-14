@@ -76,3 +76,22 @@ def test_endless_generator_is_stopped():
     result = sandbox.run("def generate(rng):\n    while True:\n        pass\n", 5, limits=limits)
     assert result.timed_out
     assert result.failures == 5
+
+
+def test_missing_allowed_imports_are_added():
+    source = "def generate(rng):\n    return zlib.compress(bytes([rng.randrange(256)]))\n"
+    fixed, added = sandbox.add_missing_imports(source)
+    assert added == ["zlib"]
+    assert len(sandbox.run(fixed, 3).blobs) == 3
+
+
+def test_import_repair_never_adds_blocked_modules():
+    source = "def generate(rng):\n    return os.urandom(4) + zlib.compress(b'')\n"
+    fixed, added = sandbox.add_missing_imports(source)
+    assert added == ["zlib"]
+    assert "import os" not in fixed
+
+
+def test_import_repair_leaves_bound_names_alone():
+    source = "import struct as zlib\ndef generate(rng, string=b''):\n    return string\n"
+    assert sandbox.add_missing_imports(source) == (source, [])

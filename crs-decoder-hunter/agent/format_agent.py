@@ -121,7 +121,9 @@ class FormatAgent:
         source_dir.mkdir(parents=True, exist_ok=True)
 
         try:
-            code = extract_code(reply.text)
+            code, repaired = sandbox.add_missing_imports(extract_code(reply.text))
+            if repaired:
+                self.log.write("repaired", round=round_no, added_imports=repaired)
             (source_dir / f"round-{round_no:02d}.py").write_text(code)
             result = sandbox.run(code, self.settings.samples, seed=self.settings.seed + round_no)
         except sandbox.Rejected as exc:
@@ -153,6 +155,7 @@ class FormatAgent:
                 failures=result.failures,
                 timed_out=result.timed_out,
                 problems=top_problems,
+                errors=result.stderr.strip().splitlines()[-3:],
                 tokens=self.tokens,
             )
             return False

@@ -119,6 +119,16 @@ def test_low_quality_generator_is_discarded_with_feedback(make_agent, tmp_path):
     assert "Here is the code that failed" in fake.requests[1]["body"]["messages"][0]["content"]
 
 
+def test_crashing_generator_reports_its_errors(make_agent, tmp_path):
+    broken = "```python\nimport struct\ndef generate(rng):\n    return struct.pack('>II', 1)\n```"
+    fake, agent = make_agent([answer(broken)], rounds=1)
+    agent.run()
+    discarded = [e for e in events(tmp_path) if e["event"] == "discarded"]
+    assert discarded and discarded[0]["failures"] == 80
+    assert any("struct.error" in line for line in discarded[0]["errors"])
+    assert "struct.error" in agent.feedback
+
+
 def test_budget_error_stops_the_loop(make_agent, tmp_path):
     fake, agent = make_agent([(400, {"error": {"message": "Budget has been exceeded"}})], rounds=5)
     agent.run()
@@ -164,3 +174,12 @@ def test_key_is_read_from_file(tmp_path, monkeypatch):
     assert client is not None
     assert client.api_key == "from-file"
     assert client.url == "http://llm:4000/chat/completions"
+
+
+def test_generator_with_missing_imports_is_repaired(make_agent, tmp_path):
+    no_imports = GOOD.replace("import struct\n", "").replace("import zlib\n", "")
+    fake, agent = make_agent([answer(f"```python\n{no_imports}```")], rounds=1)
+    agent.run()
+    log = events(tmp_path)
+    assert [e["event"] for e in log] == ["bootstrap", "repaired", "kept", "done"]
+    assert log[1]["added_imports"] == ["struct", "zlib"]
