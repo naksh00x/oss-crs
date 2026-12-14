@@ -1,0 +1,34 @@
+[project]
+name = "crs-decoder-hunter"
+version = "0.1.0"
+description = "Format-aware seed generation for binary decoders, packaged as an OSS-CRS bug-finding CRS"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+decoder-hunter = "agent.format_agent:main"
+decoder-hunter-seeds = "generators.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["agent", "generators"]
+
+[tool.setuptools.package-data]
+agent = ["prompts/*.md"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
