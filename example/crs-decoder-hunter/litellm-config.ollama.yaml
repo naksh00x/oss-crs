@@ -1,0 +1,6 @@
+model_list:
+- model_name: qwen2.5-coder-7b
+  litellm_params:
+    model: ollama_chat/qwen2.5-coder:7b
+    api_base: http://host.docker.internal:11434
+    timeout: 600

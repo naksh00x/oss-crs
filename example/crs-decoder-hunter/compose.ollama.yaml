@@ -1,0 +1,19 @@
+run_env: local
+docker_registry: local
+
+oss_crs_infra:
+  cpuset: "0-1"
+  memory: "3G"
+
+crs-decoder-hunter:
+  source:
+    local_path: ./crs-decoder-hunter
+  cpuset: "2-5"
+  memory: "5G"
+  llm_budget: 1
+  additional_env:
+    DECODER_HUNTER_MODEL: qwen2.5-coder-7b
+    DECODER_HUNTER_ROUNDS: "4"
+
+llm_config:
+  litellm_config: ./example/crs-decoder-hunter/litellm-config.ollama.yaml
