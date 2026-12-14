@@ -44,3 +44,10 @@ def test_write_seeds_skips_duplicates(tmp_path):
 def test_cli_reports_counts(tmp_path, capsys):
     assert main([str(tmp_path / "out"), "--count", "20", "--seed", "4"]) == 0
     assert "wrote 20 png seeds" in capsys.readouterr().out
+
+
+def test_cli_prints_chunk_stats(tmp_path, capsys):
+    assert main([str(tmp_path / "out"), "--count", "50", "--seed", "1", "--stats"]) == 0
+    out = capsys.readouterr().out
+    assert "chunk types, files per type:" in out
+    assert "IHDR 50" in out and "IEND 50" in out
