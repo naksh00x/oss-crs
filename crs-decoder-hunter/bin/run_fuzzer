@@ -1,0 +1,88 @@
+#!/bin/bash
+set -euo pipefail
+
+harness=${1:-${OSS_CRS_TARGET_HARNESS:?OSS_CRS_TARGET_HARNESS is not set}}
+shared=/shared
+corpus=/work/corpus
+seeds=/work/seeds
+povs=/work/povs
+logs=${OSS_CRS_LOG_DIR:-/work/logs}/fuzzer
+epoch=${DECODER_HUNTER_EPOCH:-600}
+wait_for=${DECODER_HUNTER_WAIT:-300}
+
+say() {
+    echo "[decoder-hunter] $*"
+}
+
+mkdir -p "$corpus" "$seeds" "$povs" "$logs"
+libCRS download-build-output build /out
+libCRS register-shared-dir "$shared" decoder-hunter
+libCRS register-submit-dir --log "$logs/submit-pov.log" pov "$povs" &
+libCRS register-submit-dir --log "$logs/submit-seed.log" seed "$corpus" &
+libCRS register-fetch-dir --log "$logs/fetch-seed.log" seed "$seeds/exchange" &
+
+if [ -f "/out/${harness}_seed_corpus.zip" ]; then
+    unzip -o -q "/out/${harness}_seed_corpus.zip" -d "$seeds/project"
+elif [ -d "/out/${harness}_seed_corpus" ]; then
+    cp -r "/out/${harness}_seed_corpus" "$seeds/project"
+fi
+say "project seeds: $(find "$seeds/project" -type f 2>/dev/null | wc -l)"
+
+flags=()
+section=
+if [ -f "/out/${harness}.options" ]; then
+    while IFS= read -r line || [ -n "$line" ]; do
+        line=$(echo "$line" | tr -d '[:space:]')
+        case "$line" in
+            ""|\#*) continue ;;
+            \[*\]) section=${line:1:-1}; continue ;;
+        esac
+        [ "$section" = libfuzzer ] || continue
+        key=${line%%=*}
+        value=${line#*=}
+        if [ "$key" = dict ] && [ "${value:0:1}" != / ]; then
+            value=/out/$value
+        fi
+        flags+=("-$key=$value")
+    done < "/out/${harness}.options"
+fi
+if [[ " ${flags[*]} " != *" -dict="* ]] && [ -f "/out/${harness}.dict" ]; then
+    flags+=("-dict=/out/${harness}.dict")
+fi
+say "libFuzzer options: ${flags[*]:-none}"
+
+waited=0
+until [ -f "$shared/ready" ] || [ "$waited" -ge "$wait_for" ]; do
+    sleep 5
+    waited=$((waited + 5))
+done
+if [ -f "$shared/ready" ]; then
+    say "generated seeds: $(find "$shared/corpus" -type f ! -name '.*' | wc -l)"
+else
+    say "agent not ready after ${wait_for}s, starting without generated seeds"
+fi
+
+if ! "/out/$harness" -help=1 >/dev/null 2>"$logs/preflight.log"; then
+    say "harness /out/$harness does not start, see $logs/preflight.log"
+    exit 1
+fi
+
+jobs=$(nproc)
+round=0
+while true; do
+    round=$((round + 1))
+    mkdir -p "$shared/corpus" "$seeds/exchange"
+    "/out/$harness" "$corpus" "$seeds/project" "$shared/corpus" "$seeds/exchange" \
+        "${flags[@]}" \
+        -fork="$jobs" \
+        -max_total_time="$epoch" \
+        -artifact_prefix="$povs/" \
+        -ignore_crashes=1 \
+        -ignore_timeouts=1 \
+        -ignore_ooms=1 \
+        -detect_leaks=0 \
+        -close_fd_mask=3 \
+        >>"$logs/libfuzzer.log" 2>&1 || true
+    last=$(grep -E '^#[0-9]+: cov:' "$logs/libfuzzer.log" | tail -1 || true)
+    say "epoch $round done: ${last:-no stats}, corpus $(ls "$corpus" | wc -l), povs $(ls "$povs" | wc -l)"
+done

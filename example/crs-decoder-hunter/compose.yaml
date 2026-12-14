@@ -1,0 +1,19 @@
+run_env: local
+docker_registry: local
+
+oss_crs_infra:
+  cpuset: "0-1"
+  memory: "4G"
+
+crs-decoder-hunter:
+  source:
+    local_path: ./crs-decoder-hunter
+  cpuset: "2-5"
+  memory: "8G"
+  llm_budget: 5
+  additional_env:
+    DECODER_HUNTER_MODEL: gpt-4.1
+    DECODER_HUNTER_ROUNDS: "8"
+
+llm_config:
+  litellm_config: ./example/crs-decoder-hunter/litellm-config.yaml

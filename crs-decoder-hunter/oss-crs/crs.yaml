@@ -1,0 +1,30 @@
+name: crs-decoder-hunter
+type:
+  - bug-finding
+version: 0.1.0
+docker_registry: ghcr.io/naksh00x/crs-decoder-hunter
+
+target_build_phase:
+  - name: build
+    dockerfile: oss-crs/dockerfiles/builder.Dockerfile
+    outputs:
+      - build
+
+crs_run_phase:
+  agent:
+    dockerfile: oss-crs/dockerfiles/agent.Dockerfile
+    target_dependent: false
+  fuzzer:
+    dockerfile: oss-crs/dockerfiles/fuzzer.Dockerfile
+    target_dependent: false
+
+supported_target:
+  mode:
+    - full
+  language:
+    - c
+    - c++
+  sanitizer:
+    - address
+  architecture:
+    - x86_64

@@ -1,0 +1,22 @@
+#!/bin/bash
+set -uo pipefail
+
+shared=/shared
+submit=/work/submit
+logs=${OSS_CRS_LOG_DIR:-/work/logs}/agent
+
+mkdir -p "$submit" "$logs"
+libCRS register-shared-dir "$shared" decoder-hunter
+libCRS register-submit-dir --log "$logs/submit-seed.log" seed "$submit" &
+
+python3 -m agent.format_agent \
+    --corpus "$shared/corpus" \
+    --log-dir "$logs" \
+    --submit-dir "$submit" \
+    --ready-file "$shared/ready" \
+    --bootstrap "${DECODER_HUNTER_BOOTSTRAP:-1000}" \
+    --format "${DECODER_HUNTER_FORMAT:-png}"
+status=$?
+
+echo "[decoder-hunter] agent finished with status $status, keeping the module alive for the run"
+exec sleep infinity

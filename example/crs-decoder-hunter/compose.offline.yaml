@@ -1,0 +1,12 @@
+run_env: local
+docker_registry: local
+
+oss_crs_infra:
+  cpuset: "0-1"
+  memory: "3G"
+
+crs-decoder-hunter:
+  source:
+    local_path: ./crs-decoder-hunter
+  cpuset: "2-5"
+  memory: "5G"

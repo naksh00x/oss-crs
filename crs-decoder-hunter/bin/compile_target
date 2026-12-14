@@ -1,0 +1,5 @@
+#!/bin/bash
+set -euo pipefail
+
+compile
+libCRS submit-build-output "$OUT" build
