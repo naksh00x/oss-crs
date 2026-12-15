@@ -1,0 +1,372 @@
+{
+  "corpus_files": 1206,
+  "lines": [
+    5522,
+    13237
+  ],
+  "branches": [
+    1917,
+    5826
+  ],
+  "functions": [
+    210,
+    409
+  ],
+  "files": {
+    "arm_init.c": {
+      "lines": [
+        18,
+        18
+      ],
+      "branches": [
+        4,
+        4
+      ]
+    },
+    "filter_neon_intrinsics.c": {
+      "lines": [
+        254,
+        254
+      ],
+      "branches": [
+        14,
+        14
+      ]
+    },
+    "palette_neon_intrinsics.c": {
+      "lines": [
+        79,
+        79
+      ],
+      "branches": [
+        12,
+        12
+      ]
+    },
+    "png.c": {
+      "lines": [
+        719,
+        1701
+      ],
+      "branches": [
+        316,
+        874
+      ]
+    },
+    "pngerror.c": {
+      "lines": [
+        181,
+        369
+      ],
+      "branches": [
+        62,
+        176
+      ]
+    },
+    "pngget.c": {
+      "lines": [
+        26,
+        742
+      ],
+      "branches": [
+        11,
+        566
+      ]
+    },
+    "pngmem.c": {
+      "lines": [
+        86,
+        111
+      ],
+      "branches": [
+        29,
+        58
+      ]
+    },
+    "pngread.c": {
+      "lines": [
+        676,
+        2305
+      ],
+      "branches": [
+        244,
+        1082
+      ]
+    },
+    "pngrio.c": {
+      "lines": [
+        11,
+        14
+      ],
+      "branches": [
+        2,
+        4
+      ]
+    },
+    "pngrtran.c": {
+      "lines": [
+        1047,
+        3444
+      ],
+      "branches": [
+        345,
+        1290
+      ]
+    },
+    "pngrutil.c": {
+      "lines": [
+        1799,
+        2615
+      ],
+      "branches": [
+        661,
+        1056
+      ]
+    },
+    "pngset.c": {
+      "lines": [
+        590,
+        1146
+      ],
+      "branches": [
+        206,
+        492
+      ]
+    },
+    "pngtrans.c": {
+      "lines": [
+        36,
+        439
+      ],
+      "branches": [
+        11,
+        198
+      ]
+    }
+  },
+  "covered_functions": [
+    "LLVMFuzzerTestOneInput",
+    "OSS_FUZZ_png_build_gamma_table",
+    "OSS_FUZZ_png_calculate_crc",
+    "OSS_FUZZ_png_calloc",
+    "OSS_FUZZ_png_check_IHDR",
+    "OSS_FUZZ_png_check_fp_number",
+    "OSS_FUZZ_png_check_fp_string",
+    "OSS_FUZZ_png_chunk_benign_error",
+    "OSS_FUZZ_png_chunk_error",
+    "OSS_FUZZ_png_chunk_unknown_handling",
+    "OSS_FUZZ_png_chunk_warning",
+    "OSS_FUZZ_png_combine_row",
+    "OSS_FUZZ_png_crc_finish",
+    "OSS_FUZZ_png_crc_read",
+    "OSS_FUZZ_png_create_info_struct",
+    "OSS_FUZZ_png_create_png_struct",
+    "OSS_FUZZ_png_create_read_struct",
+    "OSS_FUZZ_png_create_read_struct_2",
+    "OSS_FUZZ_png_destroy_gamma_table",
+    "OSS_FUZZ_png_destroy_info_struct",
+    "OSS_FUZZ_png_destroy_png_struct",
+    "OSS_FUZZ_png_destroy_read_struct",
+    "OSS_FUZZ_png_do_expand_palette_rgb8_neon",
+    "OSS_FUZZ_png_do_expand_palette_rgba8_neon",
+    "OSS_FUZZ_png_do_read_interlace",
+    "OSS_FUZZ_png_do_read_transformations",
+    "OSS_FUZZ_png_error",
+    "OSS_FUZZ_png_format_number",
+    "OSS_FUZZ_png_free",
+    "OSS_FUZZ_png_free_data",
+    "OSS_FUZZ_png_free_default",
+    "OSS_FUZZ_png_free_jmpbuf",
+    "OSS_FUZZ_png_gamma_16bit_correct",
+    "OSS_FUZZ_png_gamma_8bit_correct",
+    "OSS_FUZZ_png_gamma_significant",
+    "OSS_FUZZ_png_get_IHDR",
+    "OSS_FUZZ_png_get_io_ptr",
+    "OSS_FUZZ_png_get_rowbytes",
+    "OSS_FUZZ_png_get_uint_31",
+    "OSS_FUZZ_png_handle_as_unknown",
+    "OSS_FUZZ_png_handle_chunk",
+    "OSS_FUZZ_png_handle_unknown",
+    "OSS_FUZZ_png_icc_check_header",
+    "OSS_FUZZ_png_icc_check_length",
+    "OSS_FUZZ_png_icc_check_tag_table",
+    "OSS_FUZZ_png_image_begin_read_from_memory",
+    "OSS_FUZZ_png_image_finish_read",
+    "OSS_FUZZ_png_image_free",
+    "OSS_FUZZ_png_init_filter_functions_neon",
+    "OSS_FUZZ_png_init_read_transformations",
+    "OSS_FUZZ_png_longjmp",
+    "OSS_FUZZ_png_malloc",
+    "OSS_FUZZ_png_malloc_array",
+    "OSS_FUZZ_png_malloc_base",
+    "OSS_FUZZ_png_malloc_warn",
+    "OSS_FUZZ_png_muldiv",
+    "OSS_FUZZ_png_read_IDAT_data",
+    "OSS_FUZZ_png_read_chunk_header",
+    "OSS_FUZZ_png_read_data",
+    "OSS_FUZZ_png_read_end",
+    "OSS_FUZZ_png_read_filter_row",
+    "OSS_FUZZ_png_read_filter_row_avg3_neon",
+    "OSS_FUZZ_png_read_filter_row_avg4_neon",
+    "OSS_FUZZ_png_read_filter_row_paeth3_neon",
+    "OSS_FUZZ_png_read_filter_row_paeth4_neon",
+    "OSS_FUZZ_png_read_filter_row_sub3_neon",
+    "OSS_FUZZ_png_read_filter_row_sub4_neon",
+    "OSS_FUZZ_png_read_filter_row_up_neon",
+    "OSS_FUZZ_png_read_finish_IDAT",
+    "OSS_FUZZ_png_read_finish_row",
+    "OSS_FUZZ_png_read_info",
+    "OSS_FUZZ_png_read_row",
+    "OSS_FUZZ_png_read_sig",
+    "OSS_FUZZ_png_read_start_row",
+    "OSS_FUZZ_png_read_transform_info",
+    "OSS_FUZZ_png_read_update_info",
+    "OSS_FUZZ_png_realloc_array",
+    "OSS_FUZZ_png_reciprocal",
+    "OSS_FUZZ_png_reciprocal2",
+    "OSS_FUZZ_png_reset_crc",
+    "OSS_FUZZ_png_resolve_file_gamma",
+    "OSS_FUZZ_png_riffle_palette_neon",
+    "OSS_FUZZ_png_safe_error",
+    "OSS_FUZZ_png_safe_execute",
+    "OSS_FUZZ_png_safe_warning",
+    "OSS_FUZZ_png_safecat",
+    "OSS_FUZZ_png_set_IHDR",
+    "OSS_FUZZ_png_set_PLTE",
+    "OSS_FUZZ_png_set_add_alpha",
+    "OSS_FUZZ_png_set_alpha_mode_fixed",
+    "OSS_FUZZ_png_set_bKGD",
+    "OSS_FUZZ_png_set_benign_errors",
+    "OSS_FUZZ_png_set_cHRM_fixed",
+    "OSS_FUZZ_png_set_cICP",
+    "OSS_FUZZ_png_set_cLLI_fixed",
+    "OSS_FUZZ_png_set_crc_action",
+    "OSS_FUZZ_png_set_eXIf_1",
+    "OSS_FUZZ_png_set_error_fn",
+    "OSS_FUZZ_png_set_expand",
+    "OSS_FUZZ_png_set_expand_gray_1_2_4_to_8",
+    "OSS_FUZZ_png_set_filler",
+    "OSS_FUZZ_png_set_gAMA_fixed",
+    "OSS_FUZZ_png_set_gray_to_rgb",
+    "OSS_FUZZ_png_set_hIST",
+    "OSS_FUZZ_png_set_interlace_handling",
+    "OSS_FUZZ_png_set_keep_unknown_chunks",
+    "OSS_FUZZ_png_set_longjmp_fn",
+    "OSS_FUZZ_png_set_mDCV_fixed",
+    "OSS_FUZZ_png_set_mem_fn",
+    "OSS_FUZZ_png_set_oFFs",
+    "OSS_FUZZ_png_set_pCAL",
+    "OSS_FUZZ_png_set_pHYs",
+    "OSS_FUZZ_png_set_packing",
+    "OSS_FUZZ_png_set_read_fn",
+    "OSS_FUZZ_png_set_sBIT",
+    "OSS_FUZZ_png_set_sCAL_s",
+    "OSS_FUZZ_png_set_sPLT",
+    "OSS_FUZZ_png_set_sRGB",
+    "OSS_FUZZ_png_set_scale_16",
+    "OSS_FUZZ_png_set_sig_bytes",
+    "OSS_FUZZ_png_set_tIME",
+    "OSS_FUZZ_png_set_tRNS",
+    "OSS_FUZZ_png_set_tRNS_to_alpha",
+    "OSS_FUZZ_png_set_text_2",
+    "OSS_FUZZ_png_sig_cmp",
+    "OSS_FUZZ_png_user_version_check",
+    "OSS_FUZZ_png_warning",
+    "OSS_FUZZ_png_zalloc",
+    "OSS_FUZZ_png_zfree",
+    "OSS_FUZZ_png_zlib_inflate",
+    "OSS_FUZZ_png_zstream_error",
+    "_Z12default_freeP14png_struct_defPv",
+    "_Z14limited_mallocP14png_struct_defm",
+    "_Z14user_read_dataP14png_struct_defPhm",
+    "_ZL10nalloc_endv",
+    "_ZL11nalloc_failmPKc",
+    "_ZL12nalloc_startPKhm",
+    "_ZN16PngObjectHandlerD2Ev",
+    "add_one_chunk",
+    "calloc",
+    "check_chunk_name",
+    "chromaticities_match_sRGB",
+    "icc_check_length",
+    "is_ICC_signature",
+    "is_ICC_signature_char",
+    "malloc",
+    "nalloc_init",
+    "paeth",
+    "png_ITU_fixed_16",
+    "png_build_16to8_table",
+    "png_build_8bit_table",
+    "png_chunk_index_from_name",
+    "png_crc_error",
+    "png_crc_finish_critical",
+    "png_decompress_chunk",
+    "png_default_error",
+    "png_default_warning",
+    "png_do_expand",
+    "png_do_expand_palette",
+    "png_do_gamma",
+    "png_do_gray_to_rgb",
+    "png_do_read_filler",
+    "png_do_scale_16_to_8",
+    "png_do_unpack",
+    "png_format_buffer",
+    "png_gamma_threshold",
+    "png_get_int_32_checked",
+    "png_handle_IEND",
+    "png_handle_IHDR",
+    "png_handle_PLTE",
+    "png_handle_bKGD",
+    "png_handle_cHRM",
+    "png_handle_cICP",
+    "png_handle_cLLI",
+    "png_handle_eXIf",
+    "png_handle_gAMA",
+    "png_handle_hIST",
+    "png_handle_iCCP",
+    "png_handle_iTXt",
+    "png_handle_mDCV",
+    "png_handle_oFFs",
+    "png_handle_pCAL",
+    "png_handle_pHYs",
+    "png_handle_sBIT",
+    "png_handle_sCAL",
+    "png_handle_sPLT",
+    "png_handle_sRGB",
+    "png_handle_tEXt",
+    "png_handle_tIME",
+    "png_handle_tRNS",
+    "png_handle_zTXt",
+    "png_icc_profile_error",
+    "png_icc_tag_char",
+    "png_icc_tag_name",
+    "png_image_format",
+    "png_image_free_function",
+    "png_image_is_not_sRGB",
+    "png_image_memory_read",
+    "png_image_read_direct",
+    "png_image_read_direct_scaled",
+    "png_image_read_header",
+    "png_image_read_init",
+    "png_image_skip_unused_chunks",
+    "png_inflate",
+    "png_inflate_claim",
+    "png_inflate_detach_buffers",
+    "png_inflate_read",
+    "png_init_filter_functions",
+    "png_init_gamma_values",
+    "png_init_palette_transformations",
+    "png_init_rgb_transformations",
+    "png_malloc_array_checked",
+    "png_read_buffer",
+    "png_read_destroy",
+    "png_read_filter_row_avg",
+    "png_read_filter_row_paeth_1byte_pixel",
+    "png_read_filter_row_paeth_multibyte_pixel",
+    "png_read_filter_row_sub",
+    "png_rtran_ok",
+    "read",
+    "realloc",
+    "translate_gamma_flags",
+    "unsupported_gamma"
+  ]
+}

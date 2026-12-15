@@ -1,0 +1,286 @@
+{
+  "corpus_files": 1725,
+  "lines": [
+    3002,
+    13237
+  ],
+  "branches": [
+    1163,
+    5826
+  ],
+  "functions": [
+    124,
+    409
+  ],
+  "files": {
+    "arm_init.c": {
+      "lines": [
+        0,
+        18
+      ],
+      "branches": [
+        0,
+        4
+      ]
+    },
+    "filter_neon_intrinsics.c": {
+      "lines": [
+        0,
+        254
+      ],
+      "branches": [
+        0,
+        14
+      ]
+    },
+    "palette_neon_intrinsics.c": {
+      "lines": [
+        0,
+        79
+      ],
+      "branches": [
+        0,
+        12
+      ]
+    },
+    "png.c": {
+      "lines": [
+        451,
+        1701
+      ],
+      "branches": [
+        215,
+        874
+      ]
+    },
+    "pngerror.c": {
+      "lines": [
+        125,
+        369
+      ],
+      "branches": [
+        38,
+        176
+      ]
+    },
+    "pngget.c": {
+      "lines": [
+        26,
+        742
+      ],
+      "branches": [
+        11,
+        566
+      ]
+    },
+    "pngmem.c": {
+      "lines": [
+        81,
+        111
+      ],
+      "branches": [
+        30,
+        58
+      ]
+    },
+    "pngread.c": {
+      "lines": [
+        189,
+        2305
+      ],
+      "branches": [
+        53,
+        1082
+      ]
+    },
+    "pngrio.c": {
+      "lines": [
+        11,
+        14
+      ],
+      "branches": [
+        2,
+        4
+      ]
+    },
+    "pngrtran.c": {
+      "lines": [
+        300,
+        3444
+      ],
+      "branches": [
+        101,
+        1290
+      ]
+    },
+    "pngrutil.c": {
+      "lines": [
+        1347,
+        2615
+      ],
+      "branches": [
+        534,
+        1056
+      ]
+    },
+    "pngset.c": {
+      "lines": [
+        455,
+        1146
+      ],
+      "branches": [
+        173,
+        492
+      ]
+    },
+    "pngtrans.c": {
+      "lines": [
+        17,
+        439
+      ],
+      "branches": [
+        6,
+        198
+      ]
+    }
+  },
+  "covered_functions": [
+    "LLVMFuzzerTestOneInput",
+    "OSS_FUZZ_png_calculate_crc",
+    "OSS_FUZZ_png_calloc",
+    "OSS_FUZZ_png_check_IHDR",
+    "OSS_FUZZ_png_check_fp_number",
+    "OSS_FUZZ_png_check_fp_string",
+    "OSS_FUZZ_png_chunk_benign_error",
+    "OSS_FUZZ_png_chunk_error",
+    "OSS_FUZZ_png_chunk_report",
+    "OSS_FUZZ_png_chunk_unknown_handling",
+    "OSS_FUZZ_png_chunk_warning",
+    "OSS_FUZZ_png_crc_finish",
+    "OSS_FUZZ_png_crc_read",
+    "OSS_FUZZ_png_create_info_struct",
+    "OSS_FUZZ_png_create_png_struct",
+    "OSS_FUZZ_png_create_read_struct",
+    "OSS_FUZZ_png_create_read_struct_2",
+    "OSS_FUZZ_png_destroy_gamma_table",
+    "OSS_FUZZ_png_destroy_info_struct",
+    "OSS_FUZZ_png_destroy_png_struct",
+    "OSS_FUZZ_png_destroy_read_struct",
+    "OSS_FUZZ_png_error",
+    "OSS_FUZZ_png_free",
+    "OSS_FUZZ_png_free_data",
+    "OSS_FUZZ_png_free_jmpbuf",
+    "OSS_FUZZ_png_gamma_significant",
+    "OSS_FUZZ_png_get_IHDR",
+    "OSS_FUZZ_png_get_io_ptr",
+    "OSS_FUZZ_png_get_rowbytes",
+    "OSS_FUZZ_png_get_uint_31",
+    "OSS_FUZZ_png_handle_as_unknown",
+    "OSS_FUZZ_png_handle_chunk",
+    "OSS_FUZZ_png_handle_unknown",
+    "OSS_FUZZ_png_init_read_transformations",
+    "OSS_FUZZ_png_longjmp",
+    "OSS_FUZZ_png_malloc",
+    "OSS_FUZZ_png_malloc_array",
+    "OSS_FUZZ_png_malloc_base",
+    "OSS_FUZZ_png_malloc_warn",
+    "OSS_FUZZ_png_read_IDAT_data",
+    "OSS_FUZZ_png_read_chunk_header",
+    "OSS_FUZZ_png_read_data",
+    "OSS_FUZZ_png_read_info",
+    "OSS_FUZZ_png_read_row",
+    "OSS_FUZZ_png_read_sig",
+    "OSS_FUZZ_png_read_start_row",
+    "OSS_FUZZ_png_read_transform_info",
+    "OSS_FUZZ_png_read_update_info",
+    "OSS_FUZZ_png_realloc_array",
+    "OSS_FUZZ_png_reciprocal",
+    "OSS_FUZZ_png_reset_crc",
+    "OSS_FUZZ_png_resolve_file_gamma",
+    "OSS_FUZZ_png_set_IHDR",
+    "OSS_FUZZ_png_set_PLTE",
+    "OSS_FUZZ_png_set_bKGD",
+    "OSS_FUZZ_png_set_cICP",
+    "OSS_FUZZ_png_set_crc_action",
+    "OSS_FUZZ_png_set_eXIf_1",
+    "OSS_FUZZ_png_set_error_fn",
+    "OSS_FUZZ_png_set_expand",
+    "OSS_FUZZ_png_set_expand_gray_1_2_4_to_8",
+    "OSS_FUZZ_png_set_gray_to_rgb",
+    "OSS_FUZZ_png_set_interlace_handling",
+    "OSS_FUZZ_png_set_longjmp_fn",
+    "OSS_FUZZ_png_set_mDCV_fixed",
+    "OSS_FUZZ_png_set_mem_fn",
+    "OSS_FUZZ_png_set_pCAL",
+    "OSS_FUZZ_png_set_pHYs",
+    "OSS_FUZZ_png_set_packing",
+    "OSS_FUZZ_png_set_read_fn",
+    "OSS_FUZZ_png_set_sBIT",
+    "OSS_FUZZ_png_set_sCAL_s",
+    "OSS_FUZZ_png_set_sPLT",
+    "OSS_FUZZ_png_set_sRGB",
+    "OSS_FUZZ_png_set_scale_16",
+    "OSS_FUZZ_png_set_sig_bytes",
+    "OSS_FUZZ_png_set_tIME",
+    "OSS_FUZZ_png_set_tRNS",
+    "OSS_FUZZ_png_set_tRNS_to_alpha",
+    "OSS_FUZZ_png_set_text_2",
+    "OSS_FUZZ_png_sig_cmp",
+    "OSS_FUZZ_png_user_version_check",
+    "OSS_FUZZ_png_warning",
+    "OSS_FUZZ_png_zalloc",
+    "OSS_FUZZ_png_zfree",
+    "OSS_FUZZ_png_zlib_inflate",
+    "OSS_FUZZ_png_zstream_error",
+    "_Z12default_freeP14png_struct_defPv",
+    "_Z14limited_mallocP14png_struct_defm",
+    "_Z14user_read_dataP14png_struct_defPhm",
+    "_ZL10nalloc_endv",
+    "_ZL11nalloc_failmPKc",
+    "_ZL12nalloc_startPKhm",
+    "_ZN16PngObjectHandlerD2Ev",
+    "calloc",
+    "check_chunk_name",
+    "malloc",
+    "nalloc_init",
+    "png_ITU_fixed_16",
+    "png_chunk_index_from_name",
+    "png_crc_error",
+    "png_crc_finish_critical",
+    "png_decompress_chunk",
+    "png_default_error",
+    "png_default_warning",
+    "png_format_buffer",
+    "png_handle_IHDR",
+    "png_handle_PLTE",
+    "png_handle_bKGD",
+    "png_handle_cICP",
+    "png_handle_eXIf",
+    "png_handle_iCCP",
+    "png_handle_iTXt",
+    "png_handle_mDCV",
+    "png_handle_pCAL",
+    "png_handle_pHYs",
+    "png_handle_sBIT",
+    "png_handle_sCAL",
+    "png_handle_sPLT",
+    "png_handle_sRGB",
+    "png_handle_tEXt",
+    "png_handle_tIME",
+    "png_handle_tRNS",
+    "png_handle_zTXt",
+    "png_inflate",
+    "png_inflate_claim",
+    "png_inflate_detach_buffers",
+    "png_inflate_read",
+    "png_init_gamma_values",
+    "png_init_palette_transformations",
+    "png_init_rgb_transformations",
+    "png_malloc_array_checked",
+    "png_read_buffer",
+    "png_read_destroy",
+    "png_rtran_ok",
+    "read",
+    "realloc"
+  ]
+}
